@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ID Printing – Percetakan Cirebon | Cetak Cepat &amp; Berkualitas</title>
+<meta name="description" content="ID Printing Percetakan Cirebon melayani cetak banner, spanduk, brosur, kartu nama, undangan, stiker, dan dokumen. Pesan mudah lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F2ED;
+    --paper-alt:#E8E9E2;
+    --ink:#181A1E;
+    --ink-soft:#54585F;
+    --ink-faint:#8A8E92;
+    --line:#D6D5CC;
+    --cyan:#0BA6D9;
+    --magenta:#E31C79;
+    --yellow:#F4C400;
+    --white:#FFFFFF;
+    --font-display:'Archivo Black', sans-serif;
+    --font-body:'Plus Jakarta Sans', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --radius:2px;
+    --container:1180px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  :focus-visible{outline:2.5px solid var(--magenta);outline-offset:3px;}
+
+  .wrap{max-width:var(--container);margin:0 auto;padding:0 24px;}
+
+  h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:-0.01em;line-height:1.08;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--magenta);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"⊕";
+    font-size:14px;
+  }
+
+  /* ---------- registration / crop-mark motif ---------- */
+  .reg-mark{
+    position:relative;
+  }
+  .reg-mark::before,
+  .reg-mark::after,
+  .reg-mark .cm-tr,
+  .reg-mark .cm-bl{
+    content:"";
+    position:absolute;
+    width:14px;height:14px;
+    pointer-events:none;
+  }
+  .reg-mark::before{ /* top-left */
+    top:-1px;left:-1px;
+    border-top:1.5px solid var(--ink-faint);
+    border-left:1.5px solid var(--ink-faint);
+  }
+  .reg-mark::after{ /* bottom-right */
+    bottom:-1px;right:-1px;
+    border-bottom:1.5px solid var(--ink-faint);
+    border-right:1.5px solid var(--ink-faint);
+  }
+
+  .cmyk-bar{
+    height:6px;
+    width:100%;
+    display:flex;
+  }
+  .cmyk-bar span{flex:1;}
+  .cmyk-bar .c{background:var(--cyan);}
+  .cmyk-bar .m{background:var(--magenta);}
+  .cmyk-bar .y{background:var(--yellow);}
+  .cmyk-bar .k{background:var(--ink);}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:15px 26px;
+    font-family:var(--font-body);
+    font-weight:700;
+    font-size:15px;
+    border-radius:var(--radius);
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn svg{flex-shrink:0;}
+  .btn-primary{
+    background:var(--magenta);
+    color:var(--white);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+    border:1.5px solid var(--ink);
+  }
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+  .btn-light{
+    background:var(--ink);
+    color:var(--paper);
+    box-shadow:4px 4px 0 var(--magenta);
+  }
+  .btn-light:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--magenta);}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(241,242,237,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;
+  }
+  .logo{
+    display:flex;flex-direction:column;line-height:1;
+    font-family:var(--font-display);
+  }
+  .logo .l1{font-size:19px;letter-spacing:0.01em;}
+  .logo .l2{
+    font-family:var(--font-mono);
+    font-size:10px;letter-spacing:0.12em;
+    color:var(--ink-soft);
+    margin-top:4px;
+    text-transform:uppercase;
+  }
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{
+    font-size:14.5px;font-weight:600;color:var(--ink-soft);
+    transition:color .15s;
+    position:relative;
+  }
+  .nav-links a:hover{color:var(--magenta);}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .nav-cta .btn{padding:11px 20px;font-size:14px;}
+  .burger{display:none;width:38px;height:38px;align-items:center;justify-content:center;}
+  .burger span, .burger span::before, .burger span::after{
+    content:"";display:block;width:20px;height:2px;background:var(--ink);
+    position:relative;transition:all .2s;
+  }
+  .burger span::before{position:absolute;top:-6px;}
+  .burger span::after{position:absolute;top:6px;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 64px;
+    background:
+      radial-gradient(circle, var(--ink-faint) 1px, transparent 1px);
+    background-size:16px 16px;
+    background-position:-8px -8px;
+    background-color:var(--paper);
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(241,242,237,0) 55%, var(--paper) 100%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:40px;
+    align-items:center;
+    position:relative;
+    z-index:2;
+  }
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 58px);
+    margin:18px 0 20px;
+    max-width:15ch;
+  }
+  .hero h1 .hl{color:var(--magenta);}
+  .hero p.sub{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin-bottom:32px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+  .hero-meta{
+    display:flex;gap:26px;margin-top:38px;flex-wrap:wrap;
+  }
+  .hero-meta div{font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);}
+  .hero-meta strong{display:block;font-family:var(--font-display);font-size:20px;color:var(--ink);font-weight:400;}
+
+  .hero-art{
+    position:relative;
+    height:420px;
+  }
+  .proof-card{
+    position:absolute;
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 18px 40px -14px rgba(20,20,20,0.28);
+    padding:16px;
+  }
+  .proof-card .tag{
+    font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;
+    color:var(--ink-faint);text-transform:uppercase;margin-bottom:10px;
+    display:flex;justify-content:space-between;
+  }
+  .card-a{
+    width:230px;height:150px;
+    top:8px;left:12%;
+    transform:rotate(-7deg);
+    z-index:3;
+  }
+  .card-a .swatch{height:70px;background:linear-gradient(135deg,var(--cyan),var(--magenta));}
+  .card-b{
+    width:170px;height:220px;
+    top:120px;right:6%;
+    transform:rotate(6deg);
+    z-index:2;
+  }
+  .card-b .swatch{height:150px;background:repeating-linear-gradient(45deg,var(--yellow) 0 8px, var(--ink) 8px 9px);}
+  .card-c{
+    width:200px;height:120px;
+    bottom:6px;left:22%;
+    transform:rotate(3deg);
+    z-index:1;
+  }
+  .card-c .swatch{height:50px;background:var(--ink);}
+  .proof-card .lines{margin-top:10px;}
+  .proof-card .lines span{display:block;height:6px;background:var(--paper-alt);margin-bottom:6px;}
+  .proof-card .lines span:nth-child(2){width:70%;}
+
+  /* ---------- section shell ---------- */
+  section{padding:88px 0;}
+  .sec-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .sec-head h2{
+    font-size:clamp(26px,3.2vw,40px);
+    margin-top:14px;
+  }
+  .sec-head p{color:var(--ink-soft);margin-top:14px;font-size:16px;}
+
+  .divider{border:none;border-top:1px dashed var(--line);margin:0;}
+
+  /* ---------- services ---------- */
+  .svc-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .svc-card{
+    background:var(--paper);
+    padding:30px 24px;
+    position:relative;
+    transition:background .2s;
+  }
+  .svc-card:hover{background:var(--white);}
+  .svc-card .num{
+    font-family:var(--font-mono);font-size:11px;color:var(--ink-faint);
+    display:block;margin-bottom:18px;
+  }
+  .svc-card .icon{
+    width:34px;height:34px;color:var(--ink);margin-bottom:16px;
+  }
+  .svc-card:hover .icon{color:var(--magenta);}
+  .svc-card h3{font-family:var(--font-body);font-weight:700;font-size:17px;margin-bottom:8px;}
+  .svc-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+  .svc-card .spec{
+    font-family:var(--font-mono);font-size:10.5px;color:var(--ink-faint);
+    margin-top:14px;letter-spacing:0.03em;text-transform:uppercase;
+  }
+
+  /* ---------- why us ---------- */
+  .why{background:var(--ink);color:var(--paper);}
+  .why .sec-head p{color:#B7BAC0;}
+  .why .eyebrow{color:var(--yellow);}
+  .why-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
+  }
+  .why-item{border-top:2px solid #34363D;padding-top:22px;}
+  .why-item .icon{width:28px;height:28px;color:var(--yellow);margin-bottom:16px;}
+  .why-item h3{font-family:var(--font-body);font-weight:700;font-size:16.5px;margin-bottom:8px;}
+  .why-item p{font-size:13.5px;color:#AEB1B8;}
+
+  /* ---------- gallery ---------- */
+  .gal-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+  }
+  .gal-tile{
+    aspect-ratio:4/3;
+    position:relative;
+    border:1px solid var(--line);
+    overflow:hidden;
+    display:flex;align-items:flex-end;
+  }
+  .gal-tile .bg{
+    position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(24,26,30,0.16) 1.4px, transparent 1.4px);
+    background-size:9px 9px;
+  }
+  .gal-tile .fill{position:absolute;inset:0;opacity:0.14;}
+  .gal-tile .label{
+    position:relative;z-index:2;
+    width:100%;
+    padding:14px 16px;
+    background:linear-gradient(0deg, rgba(241,242,237,0.96), rgba(241,242,237,0));
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.05em;text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .gal-tile .label b{font-family:var(--font-body);color:var(--ink);text-transform:none;font-size:14px;font-weight:700;}
+  .gal-note{margin-top:20px;font-size:13px;color:var(--ink-faint);font-family:var(--font-mono);}
+
+  /* ---------- process ---------- */
+  .proc{position:relative;}
+  .proc-track{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+    position:relative;
+  }
+  .proc-track::before{
+    content:"";
+    position:absolute;top:23px;left:0;right:0;
+    height:0;border-top:1.5px dashed var(--ink-faint);
+    z-index:0;
+  }
+  .proc-step{position:relative;z-index:1;padding-right:20px;}
+  .proc-step .circle{
+    width:46px;height:46px;border-radius:50%;
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:15px;font-weight:600;
+    margin-bottom:20px;
+  }
+  .proc-step:nth-child(odd) .circle{background:var(--ink);color:var(--paper);}
+  .proc-step h3{font-family:var(--font-body);font-weight:700;font-size:16px;margin-bottom:6px;}
+  .proc-step p{font-size:13px;color:var(--ink-soft);}
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .testi-card{
+    background:var(--white);border:1px solid var(--line);
+    padding:28px;position:relative;
+  }
+  .testi-card .quote-mark{
+    font-family:var(--font-display);font-size:40px;color:var(--magenta);
+    line-height:1;display:block;margin-bottom:6px;
+  }
+  .testi-card p.quote{font-size:14.5px;color:var(--ink-soft);margin-bottom:20px;font-style:italic;}
+  .testi-who{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:16px;}
+  .testi-avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--paper-alt);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:12px;color:var(--ink-faint);
+  }
+  .testi-who .name{font-weight:700;font-size:14px;}
+  .testi-who .role{font-size:12px;color:var(--ink-faint);font-family:var(--font-mono);}
+  .testi-note{margin-top:22px;font-size:12.5px;color:var(--ink-faint);font-family:var(--font-mono);}
+
+  /* ---------- big CTA ---------- */
+  .cta-big{
+    background:var(--magenta);
+    color:var(--white);
+    position:relative;
+    overflow:hidden;
+    text-align:center;
+    padding:90px 24px;
+  }
+  .cta-big::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:radial-gradient(circle, rgba(255,255,255,0.22) 1.4px, transparent 1.4px);
+    background-size:14px 14px;
+  }
+  .cta-big-inner{position:relative;z-index:2;max-width:640px;margin:0 auto;}
+  .cta-big h2{font-size:clamp(28px,4.2vw,44px);margin-bottom:16px;}
+  .cta-big p{font-size:16px;margin-bottom:32px;opacity:0.92;}
+  .cta-big .btn-light{box-shadow:4px 4px 0 var(--ink);}
+  .cta-big .btn-light:hover{box-shadow:6px 6px 0 var(--ink);}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#D6D7DA;padding:64px 0 0;}
+  .foot-grid{
+    display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:40px;
+    padding-bottom:48px;
+  }
+  .foot-logo{font-family:var(--font-display);font-size:20px;color:var(--white);margin-bottom:14px;}
+  .foot-grid p{font-size:13.5px;color:#9EA1A8;line-height:1.7;}
+  .foot-col h4{
+    font-family:var(--font-mono);font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--yellow);margin-bottom:16px;
+  }
+  .foot-col p, .foot-col a{font-size:13.5px;color:#B7BAC0;margin-bottom:8px;display:block;line-height:1.6;}
+  .foot-col a:hover{color:var(--white);}
+  .map-embed{
+    width:100%;height:150px;border:0;filter:grayscale(0.4) contrast(1.05);
+    margin-top:6px;
+  }
+  .foot-bottom{
+    border-top:1px solid #2E3036;
+    padding:22px 0;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12.5px;color:#7C7F86;
+    font-family:var(--font-mono);
+  }
+
+  /* ---------- floating WA ---------- */
+  .float-wa{
+    position:fixed;bottom:22px;right:22px;z-index:200;
+    width:58px;height:58px;border-radius:50%;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px -8px rgba(0,0,0,0.5);
+    border:2px solid var(--magenta);
+  }
+  .float-wa svg{width:26px;height:26px;color:var(--paper);}
+  .float-wa:hover{background:var(--magenta);}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .svc-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);gap:26px;}
+    .gal-grid{grid-template-columns:repeat(2,1fr);}
+    .testi-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .proc-track{grid-template-columns:1fr;gap:26px;}
+    .proc-track::before{display:none;}
+  }
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{height:300px;margin-top:20px;}
+    .nav-links, .nav-cta .btn-ghost{display:none;}
+    .burger{display:flex;}
+  }
+  @media (max-width:640px){
+    section{padding:60px 0;}
+    .svc-grid{grid-template-columns:1fr;}
+    .why-grid{grid-template-columns:1fr;}
+    .gal-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;gap:32px;}
+    .hero{padding:56px 0 44px;}
+    .hero-meta{gap:20px;}
+    .foot-bottom{flex-direction:column;gap:10px;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">
+      <span class="l1">ID PRINTING</span>
+      <span class="l2">Percetakan Cirebon</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#layanan">Layanan</a>
+      <a href="#kenapa">Kenapa Kami</a>
+      <a href="#galeri">Galeri</a>
+      <a href="#cara-pesan">Cara Pesan</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#kontak" class="btn btn-ghost">Kontak</a>
+      <a href="https://wa.me/6281234567890?text=Halo%20ID%20Printing%2C%20saya%20ingin%20bertanya%20tentang%20layanan%20cetak" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.36a9.9 9.9 0 0 0 4.62 1.14h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.28.39-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+        Pesan via WhatsApp
+      </a>
+    </div>
+    <button class="burger" aria-label="Menu"><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Percetakan &middot; Cirebon &amp; sekitarnya</span>
+      <h1>Solusi Percetakan Cepat &amp; <span class="hl">Berkualitas</span> di Cirebon</h1>
+      <p class="sub">ID Printing melayani kebutuhan cetak untuk perorangan, UMKM, dan perusahaan — mulai dari banner, spanduk, brosur, kartu nama, undangan, hingga stiker dan dokumen. Konsultasi mudah, proses jelas, hasil cetak rapi.</p>
+      <div class="hero-actions">
+        <a href="https://wa.me/6281234567890?text=Halo%20ID%20Printing%2C%20saya%20ingin%20pesan%20cetak" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.36a9.9 9.9 0 0 0 4.62 1.14h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.28.39-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+          Pesan via WhatsApp
+        </a>
+        <a href="#layanan" class="btn btn-ghost">Lihat Layanan</a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>8+</strong>Jenis layanan cetak</div>
+        <div><strong>CMYK</strong>Warna full color akurat</div>
+        <div><strong>WA</strong>Konsultasi &amp; order cepat</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="proof-card card-a reg-mark">
+        <div class="tag"><span>SPANDUK.AI</span><span>A0</span></div>
+        <div class="swatch"></div>
+        <div class="lines"><span></span><span></span></div>
+      </div>
+      <div class="proof-card card-b reg-mark">
+        <div class="tag"><span>STIKER</span><span>DIECUT</span></div>
+        <div class="swatch"></div>
+        <div class="lines"><span></span><span></span></div>
+      </div>
+      <div class="proof-card card-c reg-mark">
+        <div class="tag"><span>KARTU NAMA</span><span>90x54</span></div>
+        <div class="swatch"></div>
+        <div class="lines"><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cmyk-bar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+
+<!-- ============ LAYANAN ============ -->
+<section id="layanan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Layanan</span>
+      <h2>Satu tempat untuk semua kebutuhan cetak Anda</h2>
+      <p>Dari media promosi hingga dokumen bisnis, kami membantu mewujudkan desain Anda menjadi hasil cetak yang siap pakai.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="svc-grid reveal">
+      <div class="svc-card">
+        <span class="num">01</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 5h18v10H10l-5 5v-5H3V5z" stroke-linejoin="round"/></svg>
+        <h3>Banner</h3>
+        <p>Banner indoor/outdoor untuk promosi, acara, hingga branding usaha.</p>
+        <div class="spec">Full color &middot; berbagai ukuran</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">02</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="1"/><circle cx="6" cy="9" r="0.8" fill="currentColor" stroke="none"/><circle cx="18" cy="9" r="0.8" fill="currentColor" stroke="none"/><circle cx="6" cy="15" r="0.8" fill="currentColor" stroke="none"/><circle cx="18" cy="15" r="0.8" fill="currentColor" stroke="none"/></svg>
+        <h3>Spanduk</h3>
+        <p>Cetak spanduk dengan bahan flexi, tahan cuaca, cocok untuk luar ruangan.</p>
+        <div class="spec">Bahan flexi &middot; mata ayam</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">03</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M9.3 4v16M14.7 4v16"/></svg>
+        <h3>Brosur</h3>
+        <p>Brosur lipat dan leaflet untuk katalog produk atau materi promosi.</p>
+        <div class="spec">Lipat 2/3 &middot; art paper</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">04</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="6.5" width="19" height="11" rx="1.4"/><circle cx="7.5" cy="12" r="1.6"/><path d="M12 10.2h7M12 13.6h5"/></svg>
+        <h3>Kartu Nama</h3>
+        <p>Kartu nama profesional dengan pilihan bahan dan finishing.</p>
+        <div class="spec">90x54mm &middot; doff/glossy</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">05</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6.5 12 13l9-6.5"/><rect x="3" y="5" width="18" height="14" rx="1.2"/></svg>
+        <h3>Undangan</h3>
+        <p>Undangan pernikahan &amp; acara khusus dengan desain rapi.</p>
+        <div class="spec">Custom desain &middot; art carton</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">06</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 1 0 9 9c0-1.6-.6-2-2-2h-4a3 3 0 0 1-3-3V4c0-1-.4-1-1-1z"/><path d="M9 3 3 9"/></svg>
+        <h3>Stiker</h3>
+        <p>Stiker label produk maupun stiker cutting untuk berbagai keperluan.</p>
+        <div class="spec">Vinyl/chromo &middot; die-cut</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">07</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M8.5 12h7M8.5 15h7M8.5 18h4"/></svg>
+        <h3>Cetak Dokumen</h3>
+        <p>Cetak dan fotokopi dokumen, laporan, hingga jilid rapi.</p>
+        <div class="spec">HVS &middot; jilid spiral/lakban</div>
+      </div>
+      <div class="svc-card">
+        <span class="num">08</span>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="5.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <h3>Kebutuhan Lainnya</h3>
+        <p>Punya kebutuhan cetak khusus? Konsultasikan langsung dengan kami.</p>
+        <div class="spec">Konsultasi gratis via WA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KENAPA KAMI ============ -->
+<section class="why" id="kenapa">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Kenapa memilih kami</span>
+      <h2>Cetak yang bisa Anda andalkan</h2>
+      <p>Kami memahami bahwa setiap hasil cetak mewakili citra usaha atau acara Anda — karena itu kami menjaga proses dari awal hingga akhir.</p>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+        <h3>Hasil Berkualitas</h3>
+        <p>Warna akurat dan detail tajam, kami perhatikan sebelum file naik cetak.</p>
+      </div>
+      <div class="why-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+        <h3>Proses Cepat</h3>
+        <p>Alur pemesanan yang jelas membantu pesanan Anda diproses tanpa berbelit.</p>
+      </div>
+      <div class="why-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M8 6h5.5a2.5 2.5 0 0 1 0 5H8m0 0h6.5a2.5 2.5 0 0 1 0 5H8"/></svg>
+        <h3>Harga Terjangkau</h3>
+        <p>Penawaran harga disampaikan transparan di awal sebelum proses cetak berjalan.</p>
+      </div>
+      <div class="why-item">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M8 4v5"/></svg>
+        <h3>Beragam Kebutuhan</h3>
+        <p>Dari materi promosi hingga dokumen harian, satu tempat untuk semua cetak Anda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERI ============ -->
+<section id="galeri">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Galeri</span>
+      <h2>Contoh hasil cetak</h2>
+      <p>Sebagian contoh jenis pekerjaan yang kami kerjakan. Foto hasil cetak asli akan terus kami perbarui di sini.</p>
+    </div>
+    <div class="gal-grid reveal">
+      <div class="gal-tile"><div class="bg"></div><div class="fill" style="background:var(--magenta)"></div><div class="label"><b>Spanduk</b><span>Foto segera hadir</span></div></div>
+      <div class="gal-tile"><div class="bg"></div><div class="fill" style="background:var(--cyan)"></div><div class="label"><b>Kartu Nama</b><span>Foto segera hadir</span></div></div>
+      <div class="gal-tile"><div class="bg"></div><div class="fill" style="background:var(--yellow)"></div><div class="label"><b>Stiker</b><span>Foto segera hadir</span></div></div>
+      <div class="gal-tile"><div class="bg"></div><div class="fill" style="background:var(--ink)"></div><div class="label"><b>Undangan</b><span>Foto segera hadir</span></div></div>
+      <div class="gal-tile"><div class="bg"></div><div class="fill" style="background:var(--magenta)"></div><div class="label"><b>Brosur</b><span>Foto segera hadir</span></div></div>
+      <div class="gal-tile"><div class="bg"></div><div class="fill" style="background:var(--cyan)"></div><div class="label"><b>Banner</b><span>Foto segera hadir</span></div></div>
+    </div>
+    <p class="gal-note">*Placeholder — foto hasil cetak asli akan ditambahkan.</p>
+  </div>
+</section>
+
+<div class="cmyk-bar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+
+<!-- ============ CARA PEMESANAN ============ -->
+<section class="proc" id="cara-pesan">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Cara pemesanan</span>
+      <h2>Lima langkah, tanpa ribet</h2>
+      <p>Alur pemesanan kami dibuat sederhana agar Anda mudah mengikuti setiap tahapnya.</p>
+    </div>
+    <div class="proc-track reveal">
+      <div class="proc-step">
+        <div class="circle">1</div>
+        <h3>Konsultasi</h3>
+        <p>Hubungi kami via WhatsApp, sampaikan kebutuhan cetak Anda.</p>
+      </div>
+      <div class="proc-step">
+        <div class="circle">2</div>
+        <h3>Kirim Desain</h3>
+        <p>Kirim file desain, atau minta bantuan kami untuk membuatkannya.</p>
+      </div>
+      <div class="proc-step">
+        <div class="circle">3</div>
+        <h3>Konfirmasi Harga</h3>
+        <p>Kami sampaikan estimasi harga dan waktu pengerjaan untuk disetujui.</p>
+      </div>
+      <div class="proc-step">
+        <div class="circle">4</div>
+        <h3>Proses Cetak</h3>
+        <p>Pesanan masuk produksi setelah harga dan desain dikonfirmasi.</p>
+      </div>
+      <div class="proc-step">
+        <div class="circle">5</div>
+        <h3>Selesai</h3>
+        <p>Hasil cetak siap diambil atau dikirim sesuai kesepakatan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONI ============ -->
+<section id="testimoni" style="background:var(--paper-alt)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Testimoni</span>
+      <h2>Apa kata mereka</h2>
+      <p>Contoh testimoni pelanggan. Kami akan memperbarui bagian ini dengan ulasan asli seiring berjalannya waktu.</p>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote">Pemesanan gampang, tinggal chat WhatsApp dan hasilnya sesuai desain yang saya kirim.</p>
+        <div class="testi-who">
+          <div class="testi-avatar">NP</div>
+          <div><div class="name">Nama Pelanggan</div><div class="role">Pemilik usaha, Cirebon</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote">Komunikasinya jelas dari awal soal harga dan waktu selesai, jadi tidak ada kejutan.</p>
+        <div class="testi-who">
+          <div class="testi-avatar">NP</div>
+          <div><div class="name">Nama Pelanggan</div><div class="role">Panitia acara</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote">Cetak undangan untuk acara keluarga, hasilnya rapi dan sesuai yang diharapkan.</p>
+        <div class="testi-who">
+          <div class="testi-avatar">NP</div>
+          <div><div class="name">Nama Pelanggan</div><div class="role">Pelanggan pribadi</div></div>
+        </div>
+      </div>
+    </div>
+    <p class="testi-note">*Testimoni di atas adalah contoh tampilan dan akan diganti dengan ulasan pelanggan asli.</p>
+  </div>
+</section>
+
+<!-- ============ CTA BESAR ============ -->
+<section class="cta-big">
+  <div class="cta-big-inner">
+    <h2>Butuh Cetak Cepat di Cirebon?</h2>
+    <p>Kirim kebutuhan cetak Anda sekarang, kami bantu dari konsultasi sampai hasil jadi.</p>
+    <a href="https://wa.me/6281234567890?text=Halo%20ID%20Printing%2C%20saya%20butuh%20cetak%20cepat" target="_blank" rel="noopener" class="btn btn-light">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.36a9.9 9.9 0 0 0 4.62 1.14h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.28.39-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+      Chat WhatsApp Sekarang
+    </a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="kontak">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">ID PRINTING</div>
+        <p>Percetakan Cirebon untuk kebutuhan banner, spanduk, brosur, kartu nama, undangan, stiker, dan cetak dokumen.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Alamat</h4>
+        <p>Jl. Contoh Alamat No. 123,<br>Kecamatan Contoh, Kota Cirebon,<br>Jawa Barat</p>
+      </div>
+      <div class="foot-col">
+        <h4>Jam Operasional</h4>
+        <p>Senin – Sabtu<br>08.00 – 17.00 WIB<br>Minggu &amp; hari libur: Tutup</p>
+      </div>
+      <div class="foot-col">
+        <h4>Hubungi Kami</h4>
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">WhatsApp: 0812-3456-7890</a>
+        <a href="mailto:info@idprinting-cirebon.example">info@idprinting-cirebon.example</a>
+        <div class="map-wrap">
+          <iframe class="map-embed" src="https://www.google.com/maps?q=Cirebon&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi ID Printing di Cirebon"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="cmyk-bar"><span class="c"></span><span class="m"></span><span class="y"></span><span class="k"></span></div>
+    <div class="wrap foot-bottom">
+      <span>© 2026 ID Printing Percetakan Cirebon</span>
+      <span>Dibuat dengan proses cetak yang sesungguhnya di kepala kami ⊕</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/6281234567890?text=Halo%20ID%20Printing%2C%20saya%20ingin%20bertanya" target="_blank" rel="noopener" class="float-wa" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.39 1.26 4.81L2 22l5.42-1.36a9.9 9.9 0 0 0 4.62 1.14h.01c5.46 0 9.9-4.45 9.9-9.91S17.5 2 12.04 2zm5.8 14.16c-.24.68-1.4 1.3-1.93 1.36-.5.06-1.13.09-1.82-.11-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2 .9 2.14.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.37-.44.5-.15.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.45.29.15.46.13.63-.08.17-.2.72-.84.92-1.13.19-.28.39-.24.65-.14.27.1 1.68.79 1.97.94.29.15.48.22.55.34.07.13.07.71-.17 1.39z"/></svg>
+</a>
+
+<script>
+  // mobile menu toggle (simple show/hide of nav links as a dropdown)
+  const burger = document.querySelector('.burger');
+  const navLinks = document.querySelector('.nav-links');
+  burger.addEventListener('click', () => {
+    const open = navLinks.style.display === 'flex';
+    navLinks.style.display = open ? 'none' : 'flex';
+    navLinks.style.cssText += open ? '' : 'position:absolute;top:74px;left:0;right:0;background:var(--paper);flex-direction:column;padding:20px 24px;border-bottom:1px solid var(--line);display:flex;';
+  });
+
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
